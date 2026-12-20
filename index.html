@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9ea">
+  <meta name="referrer" content="no-referrer">
+  <title>Navi’s Tech Shed</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Navi’s Tech Shed – home"><img src="logo.svg" alt="">Navi’s <span>Tech Shed</span></a>
+    <div id="bands" role="group" aria-label="Year band">
+      <button data-band="0" aria-pressed="true">Years 3–4</button>
+      <button data-band="1" aria-pressed="false">Years 5–6</button>
+    </div>
+    <a class="button arcade" href="#arcade">
+      <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M12 6h12q6-2 8 6l2 10q-1 8-8 3l-4-5h-8l-4 5q-7 5-8-3l2-10q2-8 8-6z" fill="#fff" stroke="#302345" stroke-width="2"/><path d="M8 14h7m-3.5-3.5v7" stroke="#302345" stroke-linecap="round" stroke-width="2.6"/><circle cx="23" cy="15" r="2" fill="#7445dd"/><circle cx="27" cy="11" r="2" fill="#ec4e62"/></svg>
+      Game Arcade
+    </a>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <dialog aria-labelledby="buddy-title"></dialog>
+  <noscript>Please turn on JavaScript to play in the shed.</noscript>
+</body>
+</html>
