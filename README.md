@@ -59,7 +59,7 @@ The workshop, Navi, rover, shelter, gardens, symbols and logo are original SVG i
 
 ## How to add a mission
 
-1. Add a unique key to `lessons.mjs` with a name, subject, intro, image, `next` label and workshop `icon`. Add `curriculum` and `challenges` entries for both bands. Check each reference on ACARA’s site and give an example of what a child might do. Give both bands the same number of challenges so children can switch bands. For eSafety HQ, use `safety-lessons.mjs` with a `guidance` source instead of a workshop icon.
+1. Add a unique key to `lessons.mjs` with a name, subject, intro, image and `next` label. Add `curriculum` and `challenges` entries for both bands. Check each reference on ACARA’s site and give an example of what a child might do. Give both bands the same number of challenges so children can switch bands. For eSafety HQ, use `safety-lessons.mjs` with a `guidance` source.
 2. Put testable game rules in a separate module. Add tests under `test/` for failed attempts, retries and the solvability of each challenge.
 3. Export a renderer `(root, challenge, band, index)` or reuse `safety` for a photo, message or story. Use `band` 0 for Years 3 and 4 and 1 for Years 5 and 6. Return `clue()` and `why()` functions, plus `stop()` if timers need cleanup. Use `data-help` to open Navi.
-4. Register the renderer in `games` in `app.mjs`. Position standalone workshop objects in `style.css`; safety missions appear in HQ automatically. The arcade, band selection and curriculum panel use the catalogue automatically. Check the new scene with touch, a keyboard and reduced motion.
+4. Register the renderer in `games` in `app.mjs`. The workshop arranges the mission pictures automatically. Set a background with `--scene` on the new `.object` in `style.css`. Safety missions appear in HQ instead. Check the new scene with touch, a keyboard and reduced motion.

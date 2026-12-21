@@ -6,9 +6,6 @@ header {gap:1.2vw;padding-inline:3%}
 #support p:last-of-type {font-size:.94rem}
 #support p:nth-of-type(3) strong {white-space:nowrap}
 #support a {display:flex;align-items:center;min-height:46px;color:#224b98;font-weight:900}
-.object.hq {top:3%;left:4%;width:24%;height:31%;transform:rotate(-3deg)}
-.object.hq img {height:79%;bottom:22%}
-.hq .sign {font-size:1.75vw;background:#653caa}
 .hq-page .arcade-page {max-width:none}
 .hq-page .games {grid-template-columns:repeat(3,1fr);align-items:stretch}
 .hq-page .panel {display:flex;flex-direction:column;text-decoration:none}
@@ -63,11 +60,6 @@ header {gap:1.2vw;padding-inline:3%}
   .arcade,.support {font-size:15px}
   .support .icon {display:none}
 }
-@media(min-width:701px) and (max-aspect-ratio:6/5) {
-  .object.hq {top:5%;left:1%;width:27%;height:26%}
-  .hq .sign {font-size:2.25vw}
-  .object.hq img {object-position:center bottom}
-}
 @media(max-width:700px) {
   #support {padding:14px 16px}
   #support p {margin-top:10px}
@@ -78,10 +70,6 @@ header {gap:1.2vw;padding-inline:3%}
   #bands {grid-area:2/1}
   #bands button {padding:4px 1px;font-size:clamp(14px,3.8vw,16px)}
   .arcade {grid-area:2/2;padding-inline:6px;font-size:clamp(14px,3.8vw,18px);min-height:44px}
-  .object.hq {top:24%;left:2%;width:44%;height:26%}
-  .object.shade img {bottom:42%}
-  .object.hq img {bottom:24%;height:75%;object-position:center bottom}
-  .hq .sign {font-size:4.15vw}
   .hq-page .games {grid-template-columns:1fr}
   .hq-page .panel {display:grid;grid-template-columns:28% 1fr;align-items:center;gap:4px 10px;text-align:left}
   .hq-page .games img {height:auto;width:100%;grid-row:1/4}

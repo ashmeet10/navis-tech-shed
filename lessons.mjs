@@ -9,7 +9,7 @@ const digitalSources = [
 export const bands = ['Years 3 and 4', 'Years 5 and 6'];
 export const lessons = {
   rover: {
-    name: 'Rover Rescue', subject: 'Digital Technologies', image: 'rover.svg', icon: 'code', next: 'map',
+    name: 'Rover Rescue', subject: 'Digital Technologies', image: 'rover.svg', next: 'map',
     intro: 'Deliver the watering can to the school veggie patch.',
     curriculum: [
       {
@@ -37,7 +37,7 @@ export const lessons = {
     ]
   },
   shade: {
-    name: 'Shade Makers', subject: 'Design and Technologies', image: 'shelter.svg', icon: 'tools', next: 'brief',
+    name: 'Shade Makers', subject: 'Design and Technologies', image: 'shelter.svg', next: 'brief',
     intro: 'Build a shady reading corner for our school.',
     curriculum: [
       {

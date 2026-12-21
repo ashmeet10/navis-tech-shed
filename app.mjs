@@ -15,20 +15,23 @@ let game;
 let joke = 0;
 
 function home() {
+  const choices = Object.entries(lessons).filter(([, lesson]) => !lesson.guidance);
+  choices.push(['safety', { name: 'eSafety HQ', image: 'hq.svg' }]);
   return `<section class="workshop" aria-label="Workshop">
-    <div class="greeting"><h1>G’day, I’m Navi!</h1><p>Pick a mission to get tinkering!</p></div>
-    <button class="buddy object" data-help>
-      <img src="navi.svg" alt="Navi waving in a blue patka">
-      <span class="sign">${icon('chat')} Ask Navi</span>
-    </button>
-    <a class="object hq" href="#safety"><img alt="" src="hq.svg">
-      <span class="sign">${icon('shield')} eSafety HQ ${icon('arrow')}</span>
-    </a>
-    ${Object.entries(lessons).filter(([, lesson]) => !lesson.guidance).map(([id, lesson]) => `
-      <a href="#${id}" class="object ${id}">
-        <img src="${lesson.image}" alt="">
-        <span class="sign">${icon(lesson.icon)} ${lesson.name} ${icon('arrow')}</span>
-      </a>`).join('')}
+    <div class="greeting">
+      <button class="buddy" data-help aria-label="Ask Navi">
+        <img src="navi.svg" alt="Navi waving in a blue patka">
+        <span>${icon('chat')} Ask Navi</span>
+      </button>
+      <div><h1>G’day, I’m Navi!</h1><p>What shall we play?</p></div>
+    </div>
+    <div class="missions">
+      ${choices.map(([id, lesson]) => `
+        <a href="#${id}" class="object ${id}">
+          <img src="${lesson.image}" alt="">
+          <span class="sign">${lesson.name} ${icon('arrow')}</span>
+        </a>`).join('')}
+    </div>
   </section>`;
 }
 
