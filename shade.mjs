@@ -2,13 +2,15 @@ import { materials, shapes } from './lessons.mjs';
 import { testDesign } from './engine.mjs';
 import { icon, focusControl } from './ui.mjs';
 
+const cups = count => `${count} ${count === 1 ? 'cup' : 'cups'}`;
+
 function scene(design, tested, senior) {
   const slope = design?.shape === 1;
   const start = slope ? 124 : 48;
   const right = slope ? 172 : 126;
   const shaded = tested ? design.shade : 0;
   const water = tested && senior ? design.water : 0;
-  return `<svg class="scene" viewBox="0 0 600 410" role="img" aria-label="Reading corner with ${shaded} of 5 mats in shadow${senior ? ` and ${water} rain cups collected in the tank` : ''}">
+  return `<svg class="scene" viewBox="0 0 600 410" role="img" aria-label="Reading corner with ${shaded} of 5 mats in shadow${senior ? ` and ${cups(water)} of rainwater in the tank` : ''}">
     <defs>
       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#86d9f9"/><stop offset="1" stop-color="#e5f8ea"/></linearGradient>
       <pattern id="fence" width="42" height="105" patternUnits="userSpaceOnUse" y="164">
@@ -60,32 +62,32 @@ export function shade(root, brief, senior) {
   let previous;
   let compared = false;
   const design = () => testDesign(brief, material, shape);
-  const label = model => `${materials[model.material].name} · ${shapes[model.shape].name}`;
-  const measures = model => `${model.shade}/5 mats shaded${senior ? ` · ${model.water} cups · $${model.cost}` : ''}`;
-  const target = `Shade at least ${brief.shade} mats${senior ? ` and collect at least ${brief.water} cups of rain for the garden. Budget: $${brief.budget}` : '. Compare both fabrics on the same roof'}.`;
+  const label = model => `${shapes[model.shape].name} roof with ${materials[model.material].name.toLowerCase()}`;
+  const measures = model => `${model.shade} of 5 mats shaded${senior ? `, ${cups(model.water)} collected, $${model.cost} spent` : ''}`;
+  const target = `Shade at least ${brief.shade} mats${senior ? ` and collect at least ${cups(brief.water)} of rain for the garden. You have $${brief.budget} to spend` : '. Try both fabrics on the same roof'}.`;
 
   function clue() {
     const model = design();
     if (!senior && last && !compared && last.material === material) return `Keep the ${shapes[shape].name.toLowerCase()} roof. Try ${materials[1 - material].name} so we can compare it with ${materials[material].name}.`;
     if (senior && model.cost > brief.budget) return `That’s $${model.cost - brief.budget} over budget. A sloping roof costs $1 less than a wide one.`;
     if (model.shade < brief.shade) return `You need ${brief.shade - model.shade} more shaded ${brief.shade - model.shade === 1 ? 'mat' : 'mats'}. ${material === 0 ? 'Which fabric blocks more sun than mesh?' : 'A wide roof covers one extra mat.'}`;
-    if (senior && model.water < brief.water) return `You’re short by ${brief.water - model.water} cups. A slope sends two extra cups towards the tank.`;
-    if (tested) return 'The shadow meets the target! Could a different design work too? Try a new brief.';
-    return `${label(model)} looks promising! ${built ? 'Test the model and count the dark mats.' : 'Build the model to see the canopy over the mats.'}`;
+    if (senior && model.water < brief.water) return `We need ${cups(brief.water - model.water)} more. A slope sends two extra cups into the tank.`;
+    if (tested) return 'We’ve got enough shade. Could another roof work too?';
+    return built ? 'Test the model and count the dark mats.' : 'Build the roof first. How many mats do you think it’ll shade?';
   }
 
   function why() {
     const model = design();
     const fabric = materials[material];
-    return `In our model, ${fabric.name.toLowerCase()} shades ${fabric.shade} mats. ${shape === 0 ? 'The wide roof covers one extra mat.' : 'The slope adds no extra shade.'}${senior ? ` The fabric catches ${fabric.water} cups and the roof adds ${shapes[shape].water}, making ${model.water}.` : ''}`;
+    return `In our model, ${fabric.name.toLowerCase()} shades ${fabric.shade} mats. ${shape === 0 ? 'The wide roof covers one extra mat.' : 'The slope adds no extra shade.'}${senior ? ` The fabric catches ${cups(fabric.water)} and the roof adds ${cups(shapes[shape].water)}.` : ''}`;
   }
 
   function response(model) {
     if (!built) return 'Navi: See those five sunny reading mats? Pick a fabric and roof, then build your model.';
-    if (!tested) return `Navi: Your ${label(model).toLowerCase()} canopy is up! Test it to see where the shadow lands.`;
-    if (!senior && !compared) return `Navi: ${model.success ? 'Enough shade!' : `We need ${brief.shade - model.shade} more in shade.`} ${clue()}`;
-    if (!model.success) return `Navi: Not quite. ${clue()}`;
-    return `Navi: Well done, champ! Your ${materials[material].name.toLowerCase()} canopy shaded ${model.shade} mats${senior ? ` and saved ${model.water} cups for the garden within budget` : ' and you compared both fabrics'}!`;
+    if (!tested) return `Navi: The ${label(model).toLowerCase()} is up! Tap Test to see where the shadow lands.`;
+    if (!senior && !compared) return `Navi: ${model.shade} mats are in the shade. ${clue()}`;
+    if (!model.success) return `Navi: ${clue()}`;
+    return `Navi: Your ${materials[material].name.toLowerCase()} canopy shaded ${model.shade} mats! ${senior ? `You collected ${cups(model.water)} for the garden and stayed within budget.` : 'Which fabric gave us more shade?'}`;
   }
 
   root.innerHTML = `<section class="panel field">
@@ -100,7 +102,7 @@ export function shade(root, brief, senior) {
         <button class="primary" data-test>${icon('sun')} Test</button>
         <button data-help="clue">${icon('bulb')} Clue</button></div>
       <div class="comparison"></div>
-      <p class="note"><strong>Our pretend model:</strong> Add the fabric and roof numbers. ${senior ? 'We use the same sun and rain each test. Cups go into the garden tank.' : 'The sun stays still. Dark mats are shaded.'} Real shelters need real tests.</p>
+      <p class="note"><strong>How the model works:</strong> Add the fabric and roof numbers. ${senior ? 'The sun and rain stay the same each time. We count the water in the tank in cups.' : 'The sun stays still. Dark mats are shaded.'} A real shelter might work differently.</p>
     </section>`;
   const find = selector => root.querySelector(selector);
   function choices(items, type, selected) {
@@ -109,8 +111,8 @@ export function shade(root, brief, senior) {
         ? (!compared || material !== last.material)
         : shape !== last.shape);
       return `<button data-key="${type}${i}" data-${type}="${i}" aria-pressed="${i === selected}" ${locked && i !== selected ? 'disabled' : ''}>
-        <strong>${i === selected ? '✓ ' : ''}${item.name}${senior ? ` · $${item.cost}` : ''}</strong>
-        <span>${type === 'shape' ? '+' : ''}${item.shade} shade${senior ? ` · ${item.water} cups` : ''}</span>
+        <strong>${i === selected ? '✓ ' : ''}${item.name}${senior ? ` ($${item.cost})` : ''}</strong>
+        <span>${type === 'shape' ? '+' : ''}${item.shade} ${item.shade === 1 ? 'mat' : 'mats'}${senior ? `, ${cups(item.water)}` : ''}</span>
       </button>`;
     }).join('');
   }
@@ -124,12 +126,12 @@ export function shade(root, brief, senior) {
     find('.reflection').hidden = !tested;
     find('.options').innerHTML = `<h2>Canopy material</h2><div>${choices(fabrics, 'material', material)}</div>
       <h2>Roof shape</h2><div>${choices(shapes, 'shape', shape)}</div>
-      <p>${senior ? `Materials: $${model.cost} of $${brief.budget}${model.cost > brief.budget ? ' — over budget!' : ''}` : last && !compared ? 'Keep the roof. Swap fabrics to compare.' : 'Change one feature at a time.'}</p>`;
+      <p>${senior ? `Cost: $${model.cost} of $${brief.budget}.${model.cost > brief.budget ? ' That’s over budget.' : ''}` : last && !compared ? 'Keep the roof. Swap fabrics to compare.' : 'Change one feature at a time.'}</p>`;
     if (key) focusControl(find('.options'), key);
     find('[data-test]').disabled = !built || tested;
     find('[data-build]').disabled = built;
     const comparison = tested ? previous : last;
-    find('.comparison').innerHTML = comparison ? `<b>Previous test:</b> ${label(comparison)} — ${measures(comparison)}` : '';
+    find('.comparison').innerHTML = comparison ? `<b>Previous test:</b> ${label(comparison)}. ${measures(comparison)}.` : '';
   }
   root.addEventListener('click', event => {
     const button = event.target.closest('button');

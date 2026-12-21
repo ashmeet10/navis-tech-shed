@@ -1,19 +1,25 @@
-const planning = 'https://www.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/digital-technologies-in-focus/resources/planning/';
+import { safetyLessons } from './safety-lessons.mjs';
 
-export const bands = ['Years 3–4', 'Years 5–6'];
+const planning = 'https://www.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/digital-technologies-in-focus/resources/planning/';
+const digitalSources = [
+  planning + 'Yr%203%20and%20Yr%204%20Digital%20Technologies%20Line%20of%20Sight%20v9.0.docx',
+  planning + 'Yr%205%20and%20Yr%206%20Digital%20Technologies%20Line%20of%20Sight%20v9.0.docx'
+];
+
+export const bands = ['Years 3 and 4', 'Years 5 and 6'];
 export const lessons = {
   rover: {
-    name: 'Rover Rescue', subject: 'Digital Technologies', image: 'rover.svg',
+    name: 'Rover Rescue', subject: 'Digital Technologies', image: 'rover.svg', icon: 'code', next: 'map',
     intro: 'Deliver the watering can to the school veggie patch.',
     curriculum: [
       {
-        code: 'AC9TDI4P02', focus: 'Following a sequence of instructions. Branching and iteration are not assessed here.',
-        link: planning + 'Yr%203%20and%20Yr%204%20Digital%20Technologies%20Line%20of%20Sight%20v9.0.docx',
+        code: 'AC9TDI4P02', focus: 'Children follow instructions in order. This activity covers sequencing only.',
+        link: digitalSources[0],
         evidence: 'The student predicted which turn would send the rover towards a garden bed, then tested a correction.'
       },
       {
-        code: 'AC9TDI6P02', focus: 'Designing an algorithm with iteration. This activity does not cover multiple branches.',
-        link: planning + 'Yr%205%20and%20Yr%206%20Digital%20Technologies%20Line%20of%20Sight%20v9.0.docx',
+        code: 'AC9TDI6P02', focus: 'Children use a loop to repeat a move. The rover follows one route without making decisions.',
+        link: digitalSources[1],
         evidence: 'The student replaced two moves with a repeat block, then reused it on a new map.'
       }
     ],
@@ -31,18 +37,18 @@ export const lessons = {
     ]
   },
   shade: {
-    name: 'Shade Makers', subject: 'Design and Technologies', image: 'shelter.svg',
+    name: 'Shade Makers', subject: 'Design and Technologies', image: 'shelter.svg', icon: 'tools', next: 'brief',
     intro: 'Build a shady reading corner for our school.',
     curriculum: [
       {
-        code: 'AC9TDE4P04', focus: 'Using given criteria to compare ideas. Discuss how reusing a canopy could reduce waste.',
+        code: 'AC9TDE4P04', focus: 'Children compare fabrics against a shade target. Ask how reusing a canopy could reduce waste.',
         link: 'https://www.australiancurriculum.edu.au/resources/work-samples/technologies/digital-technologies/years-3-and-4/ws01-digital-project-rescuing-rapunzel/',
         evidence: 'The student kept the roof shape the same and compared the number of reading mats shaded by each material.'
       },
       {
-        code: 'AC9TDE6P04', focus: 'Evaluating a design for shade and water reuse within a budget. Discuss which target the class would change.',
+        code: 'AC9TDE6P04', focus: 'Children test how much shade and rainwater they can get for their budget. Ask which target the class would change.',
         link: planning + 'v9%20Year%205%20And%20Year%206%20Design%20and%20Technologies%20Line%20of%20Sight.docx',
-        evidence: 'The student compared two affordable designs and explained the trade-off between shade and collecting rain for the garden.'
+        evidence: 'The student compared two affordable designs and explained why one gave more shade but collected less rain.'
       }
     ],
     challenges: [
@@ -57,7 +63,8 @@ export const lessons = {
         { name: 'Book week', shade: 4, water: 1, budget: 7 }
       ]
     ]
-  }
+  },
+  ...safetyLessons(digitalSources)
 };
 
 export const materials = [

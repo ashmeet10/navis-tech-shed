@@ -77,7 +77,7 @@ export function rover(root, map, senior) {
         <small>${coord}</small>${prediction === coord ? '<b>?</b>' : ''}</button>`;
     }).join('')).join('');
     if (key) focusControl(board, key);
-    find('.readout').textContent = `Rover: ${position(state)}, facing ${directions[state.facing]} · Guess: ${prediction || 'pick a square'}`;
+    find('.readout').textContent = `The rover is at ${position(state)}, facing ${directions[state.facing]}. ${prediction ? `You picked ${prediction}.` : 'Pick a square.'}`;
     const tiles = strip.children;
     for (const [i, tile] of [...tiles].entries()) {
       tile.classList.toggle('active', i === frame?.index);
@@ -108,7 +108,7 @@ export function rover(root, map, senior) {
   }
 
   function explain() {
-    if (!frame) return route.length ? `Tile 1 is ${names[route[0]]}. From ${position(initial)} the nose points ${directions[initial.facing]}. A turn changes the nose, not the square.` : 'The rover only follows your tiles. Move follows the orange nose. A turn spins the nose a quarter turn without driving.';
+    if (!frame) return route.length ? `Tile 1 says ${names[route[0]]}. The rover starts at ${position(initial)} facing ${directions[initial.facing]}. When it turns, it stays on the same square.` : 'The rover drives the way its orange nose points. Each turn spins it a quarter of the way round.';
     const { before, state, index, step } = frame;
     const tile = `Tile ${index + 1}${route[index] === 'repeat' ? ` (move ${step} of 2)` : ''}`;
     if (state.bump) return `${tile} tried to move ${directions[before.facing]} from ${position(before)} into ${state.bump}. The rover stopped before hitting it.`;
@@ -155,11 +155,11 @@ export function rover(root, map, senior) {
       const { state } = frame;
       const finish = position(state);
       const success = !state.bump && finish === flag;
-      const guess = prediction === finish ? 'You predicted it!' : `You guessed ${prediction}; it stopped at ${finish}.`;
+      const guess = prediction === finish ? 'You picked the right square!' : `You picked ${prediction}. It stopped at ${finish}.`;
       const changed = previous?.length === route.length && route.filter((cmd, i) => cmd !== previous[i]).length === 1;
       const method = changed ? 'You changed one tile' : route.includes('repeat') ? 'You used Repeat' : `You coded ${route.length} tiles`;
-      result = success ? `Well done, champ! ${method} and delivered the can to ${flag}.` :
-        state.bump ? `Bump! ${explain()}` : `Not quite. The flag is at ${flag}. Try another tile.`;
+      result = success ? `${method} and got the watering can to ${flag}!` :
+        state.bump ? `Bump! ${explain()}` : `The flag is at ${flag}. Which tile would get us closer?`;
       previous = route.slice();
       feedback.textContent = `Navi: ${result} ${guess}`;
       feedback.classList.toggle('success', success);

@@ -2,10 +2,12 @@ import { lessons, bands, jokes } from './lessons.mjs';
 import { icon } from './ui.mjs';
 import { rover } from './rover.mjs';
 import { shade } from './shade.mjs';
+import { safety } from './safety.mjs';
 
-const games = { rover, shade };
+const games = { rover, shade, privacy: safety, scam: safety, kindness: safety };
 const app = document.querySelector('#app');
-const dialog = document.querySelector('body > dialog');
+const dialog = document.querySelector('#buddy');
+const support = document.querySelector('#support');
 const year = document.querySelector('#bands');
 const lastPlayed = {};
 let band = 0;
@@ -19,19 +21,37 @@ function home() {
       <img src="navi.svg" alt="Navi waving in a blue patka">
       <span class="sign">${icon('chat')} Ask Navi</span>
     </button>
-    ${Object.entries(lessons).map(([id, lesson]) => `
+    <a class="object hq" href="#safety"><img alt="" src="hq.svg">
+      <span class="sign">${icon('shield')} eSafety HQ ${icon('arrow')}</span>
+    </a>
+    ${Object.entries(lessons).filter(([, lesson]) => !lesson.guidance).map(([id, lesson]) => `
       <a href="#${id}" class="object ${id}">
         <img src="${lesson.image}" alt="">
-        <span class="sign">${icon(id === 'rover' ? 'code' : 'tools')} ${lesson.name} ${icon('arrow')}</span>
+        <span class="sign">${icon(lesson.icon)} ${lesson.name} ${icon('arrow')}</span>
       </a>`).join('')}
   </section>`;
+}
+
+function safetyHQ() {
+  return `<div class="page hq-page">
+    <a href="#home" class="back">${icon('back')} Workshop</a>
+    <section class="arcade-page">
+      <h1>eSafety HQ</h1><p>Pick a case for ${bands[band]}.</p>
+      <div class="games">${Object.entries(lessons).filter(([, lesson]) => lesson.guidance).map(([id, lesson]) => {
+        const next = ((lastPlayed[id + band] ?? -1) + 1) % lesson.challenges[band].length;
+        return `<a class="panel ${id}" href="#${id}/${next}">
+          <img src="${lesson.image}" alt=""><h2>${lesson.name}</h2>
+          <p>${lesson.intro}</p><span class="button primary">Play ${icon('arrow')}</span>
+        </a>`;
+      }).join('')}</div>
+    </section></div>`;
 }
 
 function arcade() {
   return `<div class="page">
     <a href="#home" class="back">${icon('back')} Workshop</a>
     <section class="arcade-page">
-      <h1>Game Arcade</h1><p>Pick a fresh challenge for ${bands[band]}.</p>
+      <h1>Game Arcade</h1><p>Choose a challenge for ${bands[band]}.</p>
       <div class="games">${Object.entries(lessons).map(([id, lesson]) => {
         const challenges = lesson.challenges[band];
         const next = ((lastPlayed[id + band] ?? 0) + 1) % challenges.length;
@@ -52,35 +72,42 @@ function play(id, index) {
   const current = challenges[index];
   lastPlayed[id + band] = index;
   app.innerHTML = `<div class="page ${id}">
-    <nav><a class="back" href="#home">${icon('back')} Workshop</a>
+    <nav><a class="back" href="${lesson.guidance ? '#safety' : '#home'}">${icon('back')} ${lesson.guidance ? 'eSafety HQ' : 'Workshop'}</a>
       <button data-help class="ask"><img src="navi.svg" alt="">Ask Navi ${icon('chat')}</button></nav>
     <div class="heading"><h1>${lesson.name}</h1><span>${current.name}</span></div>
     <p class="intro">${lesson.intro}</p>
     <div id="game"></div>
     <div class="after">
-      <details><summary>For grown-ups</summary>
-        <strong>${bands[band]} · ${lesson.subject}</strong>
-        <p>Australian Curriculum v9.0 · <a href="${reference.link}" target="_blank" rel="noopener noreferrer">${reference.code} — ACARA ${reference.link.endsWith('.docx') ? '(Word)' : '(work sample)'}</a></p>
-        <p>Partial focus: ${reference.focus}</p><p><strong>Look for:</strong> ${reference.evidence}</p>
+      <details><summary>For families and teachers</summary>
+        <strong>${lesson.subject}, ${bands[band]}</strong>
+        <p>Australian Curriculum v9.0: <a href="${reference.link}" target="_blank" rel="noopener noreferrer">${reference.code} (ACARA ${reference.link.endsWith('.docx') ? 'Word document' : 'work sample'})</a></p>
+        <p>${reference.focus}</p><p><strong>What you might notice:</strong> ${reference.evidence}</p>
+        ${lesson.guidance ? `<p><a href="${lesson.guidance}" target="_blank" rel="noopener noreferrer">eSafety Commissioner guidance</a></p>` : ''}
       </details>
-      <a class="back" href="#${id}/${(index + 1) % challenges.length}">New ${id === 'rover' ? 'map' : 'brief'} ${icon('arrow')}</a>
+      <a class="back" href="#${id}/${(index + 1) % challenges.length}">New ${lesson.next} ${icon('arrow')}</a>
     </div></div>`;
-  game = games[id](document.querySelector('#game'), current, band);
+  game = games[id](document.querySelector('#game'), current, band, index);
 }
 
 function render() {
   dialog.close();
+  support.close();
   game?.stop?.();
   game = undefined;
   const [id, index = '0'] = location.hash.slice(1).split('/');
   const active = Object.hasOwn(games, id) && /^\d+$/.test(index) && lessons[id].challenges[band][Number(index)];
-  document.body.dataset.page = active ? id : id === 'arcade' ? id : 'home';
-  document.title = `${active ? lessons[id].name + ' · ' : id === 'arcade' ? 'Game Arcade · ' : ''}Navi’s Tech Shed`;
+  const page = active || id === 'arcade' || id === 'safety' ? id : 'home';
+  document.body.dataset.page = page;
+  const title = active ? lessons[id].name : { arcade: 'Game Arcade', safety: 'eSafety HQ' }[page];
+  document.title = `${title ? title + ' | ' : ''}Navi’s Tech Shed`;
   if (active) play(id, Number(index));
+  else if (id === 'safety') app.innerHTML = safetyHQ();
   else app.innerHTML = id === 'arcade' ? arcade() : home();
   app.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
+
+document.querySelector('.support').addEventListener('click', () => support.showModal());
 
 year.addEventListener('click', event => {
   const button = event.target.closest('button');
@@ -96,7 +123,7 @@ app.addEventListener('click', event => {
   if (!trigger) return;
   dialog.innerHTML = `<button class="close" aria-label="Close Navi" data-action="close">${icon('close')}</button>
     <img src="navi.svg" alt=""><h2 id="buddy-title">Ask Navi</h2>
-    <div class="speech" aria-live="polite">Let’s figure it out together!</div>
+    <div class="speech" aria-live="polite">What would you like to know?</div>
     <button data-action="clue">${icon('bulb')} Give me a clue</button>
     <button data-action="why">${icon('why')} Why did that happen?</button>
     <button data-action="joke">${icon('grin')} Tell me a tech joke</button>`;
@@ -118,8 +145,8 @@ dialog.addEventListener('click', event => {
     dialog.querySelector('[data-action="joke"]').focus();
   } else if (game) speech.textContent = game[action]();
   else speech.textContent = action === 'clue'
-    ? `Try tapping the yellow rover to code a path, or the striped shelter to make shade. You’ve picked ${bands[band]}.`
-    : 'The year buttons change the challenge. Years 5–6 adds repeat tiles for the rover and a budget for the shelter.';
+    ? `Tap the computer to practise online safety, the yellow rover to code a path or the striped shelter to make shade. You’ve picked ${bands[band]}.`
+    : 'The year buttons change the games. In Years 5 and 6, you can repeat moves, plan a budget or check who sent a message.';
 });
 
 window.addEventListener('hashchange', render);
