@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 337" stroke="#412e31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="live" viewBox="0 0 450 337" stroke="#412e31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <style>
+  @media (prefers-reduced-motion:no-preference) {
+   :target #butterfly {animation:visit 12s ease-in-out infinite}
+   :target #wings {animation:flutter .37s ease-in-out infinite alternate}
+   :target #leaves {transform-origin:335px 217px;animation:breeze 12s ease-in-out infinite}
+   @keyframes visit {
+    0%,35%,68%,100% {opacity:0;transform:translate(418px,125px)}
+    40% {opacity:1;transform:translate(366px,171px) rotate(-28deg)}
+    46% {opacity:1;transform:translate(310px,148px) rotate(15deg)}
+    52% {opacity:1;transform:translate(346px,166px)}
+    58% {opacity:1;transform:translate(388px,117px) rotate(25deg)}
+    64% {opacity:0;transform:translate(420px,76px)}
+   }
+   @keyframes flutter {from {transform:scale(1.2)} to {transform:scale(.48,1.2)}}
+   @keyframes breeze {
+    0%,38%,58%,100% {transform:none}
+    45%,54% {transform:rotate(9deg)}
+    50% {transform:rotate(-7deg)}
+   }
+  }
+ </style>
  <defs>
   <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#85edca"/><stop offset="1" stop-color="#19b89f"/></linearGradient>
   <g id="post"><rect width="16" height="225" rx="4" fill="#ffca72"/><path d="M10 4v215" stroke="#ce7744" stroke-width="4"/></g>
@@ -26,7 +47,11 @@
  <path d="M163 107l7 21q24 21 46-5l-6-23m46-5 6 21q27 20 44-6l-6-21m46-6 5 21q30 17 42-10l-2-21" fill="#ffedbd" stroke-width="4"/>
  <path d="M56 36l6 75q38 33 61 21l-3-22Q70 80 56 36z" fill="#13a996"/>
  <path d="M58 111q-13 46 19 69l24-15-6-50z" fill="#27c9a4" stroke-dasharray="9 7"/>
- <path d="M335 220q-40-13-31-55 32 11 31 55-8-49 24-59 14 42-24 59z" fill="#57b956" stroke-width="4"/>
+ <path id="leaves" d="M335 220q-40-13-31-55 32 11 31 55-8-49 24-59 14 42-24 59z" fill="#57b956" stroke-width="4"/>
  <path d="M315 211h42l-6 29-30 2z" fill="#e97143" stroke-width="4"/>
  <path d="M30 49l-15-9m29-7L35 14m357 30 17-11m-8 26 24 1" fill="none" stroke="#fffde6" stroke-width="8"/>
+ <g id="butterfly" opacity="0" stroke-width="3">
+  <path id="wings" fill="#ff7b93" d="M0 0C-28-43-43-3-20 2-31 18-7 22 0 7 7 22 31 18 20 2 43-3 28-43 0 0Z"/>
+  <path d="M0 9V-4l-6-8m6 8 6-8" fill="none"/>
+ </g>
 </svg>

@@ -10,7 +10,7 @@ export const bands = ['Years 3 and 4', 'Years 5 and 6'];
 export const lessons = {
   rover: {
     name: 'Rover Rescue', subject: 'Digital Technologies', image: 'rover.svg', next: 'map',
-    intro: 'Deliver the watering can to the school veggie patch.',
+    intro: 'Deliver the watering can to the school veggie patch.', invitation: 'Beep! Ready to drive?',
     curriculum: [
       {
         code: 'AC9TDI4P02', focus: 'Children follow instructions in order. This activity covers sequencing only.',
@@ -38,7 +38,7 @@ export const lessons = {
   },
   shade: {
     name: 'Shade Makers', subject: 'Design and Technologies', image: 'shelter.svg', next: 'brief',
-    intro: 'Build a shady reading corner for our school.',
+    intro: 'Build a shady reading corner for our school.', invitation: 'Let’s build a roof!',
     curriculum: [
       {
         code: 'AC9TDE4P04', focus: 'Children compare fabrics against a shade target. Ask how reusing a canopy could reduce waste.',

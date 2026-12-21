@@ -1,10 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 370" stroke="#65503c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" id="live" viewBox="0 0 1440 370" stroke="#65503c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      :target #lamp {transform-origin:180px 0;animation:sway 4.5s ease-in-out infinite alternate}
+      :target #dust {animation:drift 6s ease-in-out infinite}
+      @keyframes sway {from {transform:rotate(-4deg)} to {transform:rotate(4deg)}}
+      @keyframes drift {
+        0% {opacity:0;transform:translateY(30px)}
+        50% {opacity:.65;transform:translateX(10px)}
+        100% {opacity:0;transform:translateY(-38px)}
+      }
+    }
+  </style>
   <defs>
     <linearGradient id="light" x2="0" y2="1">
       <stop stop-color="#ffe693" stop-opacity=".52"/>
       <stop offset="1" stop-color="#ffe693" stop-opacity="0"/>
     </linearGradient>
   </defs>
+  <g id="lamp">
   <path fill="url(#light)" stroke="none" d="M104 135h153l118 228H-14z"/>
   <path stroke-width="7" d="M180 0v69"/>
   <rect x="163" y="50" width="34" height="35" fill="#65c6b4" rx="9"/>
@@ -13,6 +26,11 @@
   <path stroke="#aff1dc" stroke-width="8" d="M133 108q8-15 31-21"/>
   <rect x="100" y="120" width="160" height="16" rx="8" fill="#27958e"/>
   <path stroke="#efb23c" stroke-width="6" d="m138 160-11 15m53-2v18m42-31 11 15"/>
+  </g>
+  <g id="dust" opacity="0" stroke="none" fill="#efb23c">
+    <circle cx="97" cy="236" r="4"/><circle cx="148" cy="273" r="3"/><circle cx="261" cy="285" r="4"/>
+    <path d="M193 213q1 13 12 14-11 1-12 14-1-13-12-14 11-1 12-14"/>
+  </g>
   <g transform="translate(1140 78)">
     <path d="M28 121v28l36-28m141 0v28l-36-28" fill="#e7ad71"/>
     <rect y="102" width="238" height="20" rx="7" fill="#ffc980"/>

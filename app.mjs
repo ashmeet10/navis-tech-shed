@@ -10,30 +10,66 @@ const dialog = document.querySelector('#buddy');
 const support = document.querySelector('#support');
 const year = document.querySelector('#bands');
 const lastPlayed = {};
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
 let band = 0;
 let game;
 let joke = 0;
 
 function home() {
   const choices = Object.entries(lessons).filter(([, lesson]) => !lesson.guidance);
-  choices.push(['safety', { name: 'eSafety HQ', image: 'hq.svg' }]);
-  return `<section class="workshop" aria-label="Workshop">
+  choices.push(['safety', { name: 'eSafety HQ', image: 'hq.svg', invitation: 'Can you spot a scam?' }]);
+  app.innerHTML = `<section class="workshop" aria-label="Workshop">
     <div class="greeting">
       <button class="buddy" data-help aria-label="Ask Navi">
-        <img src="navi.svg" alt="Navi waving in a blue patka">
+        <img data-art="navi.svg" alt="Navi waving in a blue patka">
         <span>${icon('chat')} Ask Navi</span>
       </button>
-      <div><h1>G’day, I’m Navi!</h1><p>What shall we play?</p></div>
+      <div>
+        <h1>G’day, I’m Navi!</h1>
+        <p>What shall we play?</p>
+        <button class="motion"></button>
+      </div>
     </div>
     <div class="missions">
       ${choices.map(([id, lesson]) => `
         <a href="#${id}" class="object ${id}">
-          <img src="${lesson.image}" alt="">
+          <img data-art="${lesson.image}" alt="">
           <span class="sign">${lesson.name} ${icon('arrow')}</span>
         </a>`).join('')}
     </div>
   </section>`;
+  updateMotion();
+  app.querySelector('.motion').addEventListener('click', () => {
+    paused = !paused;
+    updateMotion();
+  });
+  const greeting = app.querySelector('.greeting p');
+  const question = greeting.textContent;
+  for (const [id, lesson] of choices) {
+    const card = app.querySelector(`.object.${id}`);
+    const invite = () => { greeting.textContent = lesson.invitation; };
+    const reset = () => { greeting.textContent = question; };
+    card.addEventListener('pointerenter', invite);
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('focus', invite);
+    card.addEventListener('blur', reset);
+  }
 }
+
+function updateMotion() {
+  const workshop = app.querySelector('.workshop');
+  if (!workshop) return;
+  const moving = !paused && !reducedMotion.matches;
+  workshop.classList.toggle('live', moving);
+  // A separate cache key keeps the animated SVG fragment out of static mission art.
+  for (const image of workshop.querySelectorAll('[data-art]')) {
+    image.src = image.dataset.art + (moving ? '?home#live' : '');
+  }
+  workshop.querySelector('.motion').innerHTML = paused ? `${icon('run')} Resume motion` : `${icon('pause')} Pause motion`;
+}
+
+reducedMotion.addEventListener('change', updateMotion);
 
 function safetyHQ() {
   return `<div class="page hq-page">
@@ -105,7 +141,8 @@ function render() {
   document.title = `${title ? title + ' | ' : ''}Navi’s Tech Shed`;
   if (active) play(id, Number(index));
   else if (id === 'safety') app.innerHTML = safetyHQ();
-  else app.innerHTML = id === 'arcade' ? arcade() : home();
+  else if (id === 'arcade') app.innerHTML = arcade();
+  else home();
   app.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }

@@ -24,7 +24,7 @@ GitHub Pages deploys this repository from `main` at `/ (root)`. Check the Pages 
 
 **Ask Navi** gives clues, explanations and jokes using rules in the browser. The site has no accounts, analytics or chat logs. It doesn’t save answers or send them to an AI service. Changing the mission or year band clears the attempt. The host receives normal page requests. External resources open only when someone follows a link.
 
-Tap the controls or use Tab, Enter and Space. Escape closes a dialogue. With reduced motion on, the rover still highlights each instruction.
+Tap the controls or use Tab, Enter and Space. Escape closes a dialogue. Use **Pause motion** under Navi’s greeting to stop the workshop animations. The workshop stays still if your device has reduced motion turned on. The rover still highlights each instruction during play.
 
 ## eSafety HQ
 

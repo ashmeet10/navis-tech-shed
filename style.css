@@ -54,13 +54,19 @@ header {
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:clamp(18px,4svh,70px) 4% clamp(28px,6svh,100px);
   gap:clamp(24px,4.5svh,64px);
-  background:url(workshop.svg) center top / 100% auto no-repeat,linear-gradient(#fff9e9,#fffdf6);
+  background:var(--room,url(workshop.svg)) center top / 100% auto no-repeat,linear-gradient(#fff9e9,#fffdf6);
 }
+.workshop.live {--room:url("workshop.svg?home#live")}
 .greeting {
   display:flex;align-items:center;gap:clamp(14px,2.4vw,40px);
 }
 .greeting h1 {font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.08}
-.greeting p {font-size:clamp(1.15rem,1.95vw,1.75rem);margin-top:.2em;color:#465671}
+.greeting p {min-width:10.5em;font-size:clamp(1.15rem,1.95vw,1.75rem);margin-top:.2em;color:#465671}
+.motion {
+  min-height:44px;padding:0 6px;margin-left:-6px;
+  border:0;box-shadow:none;background:none;color:var(--teal);font-size:clamp(14px,1.1vw,17px);
+}
+.motion .icon {background:var(--teal);color:white;border-radius:50%;padding:3px;width:1.5em;height:1.5em}
 .buddy {
   position:relative;padding:0;border:0;box-shadow:none;background:none;
   width:clamp(138px,min(16vw,26svh),228px);aspect-ratio:1;
@@ -95,6 +101,7 @@ header {
 }
 .object.safety img {padding-inline:11%}
 .sign {
+  z-index:1;
   display:flex;align-items:center;justify-content:space-between;gap:.3em;width:100%;
   background:var(--accent);color:white;letter-spacing:-.02em;
   font-size:clamp(1.25rem,2.4vw,2rem);padding:.62em .72em;
@@ -103,16 +110,17 @@ header {
 .rover,[data-page=rover] {--accent:#145ab6;--tint:#e7f4ff}
 .shade,[data-page=shade] {--accent:#087656;--tint:#e4f7e8}
 .object:focus-visible {outline-offset:9px}
-.object:active {transform:translateY(4px);box-shadow:0 2px var(--ink)}
+.object:active {box-shadow:0 2px var(--ink)}
+.live .rover {--reaction:translateX(4%) rotate(-3deg)}
+.live .shade {--reaction:scale(1.07) rotate(2deg)}
+.live .safety {--reaction:translateY(-4%) scale(1.05)}
+.live .object:focus-visible img {transform:var(--reaction)}
 @media(hover:hover) {
-  .object:hover img {transform:scale(1.05)}
+  .live .object:hover img {transform:var(--reaction)}
   .button:hover,button:not(:disabled):hover {transform:translateY(-2px)}
   .back:hover {text-decoration:underline}
 }
-@media(prefers-reduced-motion:no-preference) {
-  .buddy img {animation:hello .7s ease-in-out .35s 2 alternate;transform-origin:bottom}
-  @keyframes hello {to {transform:rotate(3deg)}}
-}
+.live .object:active img {transform:scale(.95);transition-duration:.08s}
 dialog {
   width:min(420px,92vw);text-align:center;color:var(--ink);background:var(--paper);
   border:3px solid;border-radius:28px;box-shadow:0 6px var(--ink);padding:18px 24px 28px;
@@ -264,9 +272,10 @@ details p {margin:6px 0}
 @media(min-width:600px) and (max-width:700px) and (max-height:540px) {
   .workshop {gap:10px;padding-block:6px 12px}
   .buddy {min-width:80px}
-  .object img,.object.safety img {height:24svh}
+  .object img,.object.safety img {height:22svh}
   .sign {font-size:1.05rem}
 }
 @media(prefers-reduced-motion:reduce) {
+  .motion {display:none}
   * {transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }

@@ -1,4 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 480" fill="none" stroke="#36273a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" id="live" viewBox="0 0 380 480" fill="none" stroke="#36273a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <style>
+  @media (prefers-reduced-motion:no-preference) {
+   :target #wave {transform-origin:252px 270px;animation:wave 12s ease-in-out infinite}
+   :target #eyes {transform-origin:169px 169px;animation:blink 5.8s ease-in-out infinite}
+   :target #lids {animation:close 5.8s ease-in-out infinite}
+   :target #face {transform-origin:170px 227px;animation:nod 12s ease-in-out infinite}
+   @keyframes wave {
+    0%,12%,100% {transform:rotate(0)}
+    2%,7% {transform:rotate(-14deg)}
+    4.5%,9.5% {transform:rotate(-3deg)}
+   }
+   @keyframes blink {
+    0%,34%,38%,93%,97%,100% {transform:scaleY(1)}
+    36%,95% {transform:scaleY(0)}
+   }
+   @keyframes close {
+    0%,35%,37%,94%,96%,100% {opacity:0}
+    36%,95% {opacity:1}
+   }
+   @keyframes nod {
+    0%,16%,47%,62%,100% {transform:rotate(0)}
+    6% {transform:rotate(4deg)}
+    54% {transform:rotate(3deg) translateY(6px)}
+   }
+  }
+ </style>
  <defs>
   <linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#bf673e"/><stop offset=".48" stop-color="#ee985a"/><stop offset="1" stop-color="#d97542"/></linearGradient>
   <linearGradient id="blue" x2=".35" y2="1"><stop stop-color="#31b5ff"/><stop offset=".58" stop-color="#1774e8"/><stop offset="1" stop-color="#1441ae"/></linearGradient>
@@ -36,7 +62,7 @@
  <path d="M130 302h83v25q-42 37-83 0z" fill="#29c6aa" stroke-width="4"/>
  <path d="M137 311h66" stroke="#a6f5cd" stroke-width="3" stroke-dasharray="5 6"/>
  <g fill="#ffd158" stroke-width="4"><circle cx="119" cy="285" r="7"/><circle cx="224" cy="285" r="7"/></g>
- <g transform="rotate(-5 170 138)">
+ <g id="face"><g transform="rotate(-5 170 138)">
   <path fill="#db794c" d="M73 151c-50-32-44 49 6 39m189-38c50-30 44 50-7 39"/>
   <path d="M53 161q8-5 15 10m217-10q-8-5-15 10" stroke="#a04739" stroke-width="4"/>
   <path fill="url(#skin)" d="M64 138Q57 43 169 50q112-2 103 88l-4 37c-1 45-48 71-100 71S69 219 68 176z"/>
@@ -44,7 +70,8 @@
   <path fill="#271f30" d="M64 135l13 28 7-27m187-13-9 39-10-35"/>
   <ellipse fill="#ef7654" stroke="none" cx="103" cy="193" rx="21" ry="10"/>
   <ellipse fill="#ef7654" stroke="none" cx="234" cy="193" rx="21" ry="10"/>
-  <use href="#eye" x="124" y="169"/><use href="#eye" x="214" y="169"/>
+  <g id="eyes"><use href="#eye" x="124" y="169"/><use href="#eye" x="214" y="169"/></g>
+  <path id="lids" opacity="0" d="M108 168q16 10 32 0m58 0q16 10 32 0"/>
   <path d="M103 140q13-11 29-6m67-4q15-7 30 4" stroke-width="8"/>
   <path d="M166 174q-9 13 5 12" stroke="#a5492e" stroke-width="4"/>
   <path d="M144 197q25 8 52-2c-6 33-42 38-52 2z" fill="#531f34" stroke-width="4"/>
@@ -57,5 +84,5 @@
   <path d="M218 99q-6-10-7-23" stroke="#153c91"/>
   <path d="M79 95q19-36 81-46m82 20 9 13" stroke="#64c4ff" stroke-width="8"/>
   <path d="M69 114q52-8 95-30" stroke="#419dfe" stroke-width="5"/>
- </g>
+ </g></g>
 </svg>

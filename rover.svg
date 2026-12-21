@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" stroke="#29273b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" id="live" viewBox="0 0 440 330" stroke="#29273b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <style>
+  @media (prefers-reduced-motion:no-preference) {
+   :target #head {transform-origin:220px 165px;animation:look 12s ease-in-out infinite}
+   :target #eyes {transform-origin:254px 103px;animation:scan 12s ease-in-out infinite}
+   :target #lights {animation:shine 12s ease-in-out infinite}
+   @keyframes look {
+    0%,14%,35%,100% {transform:rotate(0)}
+    18%,24% {transform:rotate(-8deg)}
+    29% {transform:rotate(2deg)}
+   }
+   @keyframes scan {
+    0%,13%,29%,100% {transform:none}
+    17%,23% {transform:translateX(11px)}
+    26% {transform:scaleY(.15)}
+   }
+   @keyframes shine {
+    0%,15%,34%,100% {opacity:0}
+    20%,26% {opacity:.85}
+   }
+  }
+ </style>
  <defs>
   <linearGradient id="gold" x2=".1" y2="1"><stop stop-color="#fff287"/><stop offset=".35" stop-color="#ffce29"/><stop offset=".8" stop-color="#ffa41e"/><stop offset="1" stop-color="#ed7225"/></linearGradient>
   <linearGradient id="glass" x2=".5" y2="1"><stop stop-color="#395476"/><stop offset="1" stop-color="#162237"/></linearGradient>
@@ -24,7 +45,7 @@
  <path d="M276 247l123-12-3 19-119 13z" fill="#647580"/>
  <rect x="180" y="144" width="91" height="52" rx="10" fill="#546077"/>
  <path d="M196 166h58m-58 13h58"/>
- <g transform="rotate(5 242 102)">
+ <g id="head"><g transform="rotate(5 242 102)">
   <path d="M169 67l-25-37" stroke-width="9"/><circle cx="142" cy="25" r="16" fill="#ff6554"/><circle fill="white" stroke="none" cx="137" cy="20" r="5"/>
   <rect x="105" y="83" width="50" height="53" rx="12" fill="#788daa"/>
   <rect x="313" y="74" width="45" height="58" rx="14" fill="#788daa"/>
@@ -33,12 +54,16 @@
   <rect x="170" y="64" width="155" height="85" rx="28" fill="url(#glass)" transform="rotate(-3 247 106)"/>
   <path d="M186 108q-1-26 22-28l30-2" stroke="#517290" stroke-width="5"/>
   <path d="M144 95v8m1 12v8"/>
-  <path d="M218 97v12m72-15v12" stroke="#7ef8ff" stroke-width="15"/>
+  <path id="eyes" d="M218 97v12m72-15v12" stroke="#7ef8ff" stroke-width="15"/>
   <path d="M242 117q11 14 23-1" stroke="#90ffff" stroke-width="6"/>
- </g>
+ </g></g>
  <use href="#wheel" transform="translate(77 245) scale(.92)"/>
  <use href="#wheel" x="201" y="258"/>
  <path d="M282 221l30-3v13l-30 4zm79-7 25-3v13l-25 3z" fill="#fffde0" stroke-width="4"/>
+ <g id="lights" stroke="none" fill="#fffbbb" opacity="0">
+  <ellipse cx="297" cy="226" rx="22" ry="13"/>
+  <ellipse cx="373" cy="219" rx="19" ry="12"/>
+ </g>
  <path d="M316 257q71 65 100-3" stroke-width="9"/>
  <path d="M406 264l-7-7 14-15 17 15-12 15z" fill="#ec5846"/>
  <path d="M416 243l10-12m2 20 8-10" stroke-width="5"/>
